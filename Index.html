@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Real-Time User Data</title>
+</head>
+
+<body>
+
+    <h2>User Information Lookup</h2>
+
+    <input type="number" id="userId" placeholder="Enter User ID">
+    <button onclick="getUser()">Get Info</button>
+
+    <h3>Result:</h3>
+    <div id="result">No data yet...</div>
+
+    <script>
+        function getUser() {
+
+            const id = document.getElementById("userId").value;
+
+            fetch("process.php?id=" + id)
+                .then(response => response.json())
+                .then(data => {
+
+                    if (data.error) {
+                        document.getElementById("result").innerHTML =
+                            "<p style='color:red'>" + data.error + "</p>";
+                    } else {
+                        document.getElementById("result").innerHTML =
+                            "<p><b>Name:</b> " + data.name + "</p>" +
+                            "<p><b>Role:</b> " + data.role + "</p>";
+                    }
+
+                })
+                .catch(error => {
+                    document.getElementById("result").innerHTML =
+                        "Error retrieving data.";
+                });
+        }
+    </script>
+
+</body>
+
+</html>
